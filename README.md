@@ -257,16 +257,6 @@ Run these once per architecture change. They are the cheapest debugging you will
 
 ---
 
-## Known issues / things I'd tighten before production
-
-- **Import mismatch**: `train.py` does `from seq2seq_lm import Seq2SeqLM`, but the file is `generate.py`. Fix: `git mv generate.py seq2seq_lm.py` or change the import.
-- **Decoder self-attention does not mask pad tokens** in `Transformer.forward` — switch to `combined_mask` if you care about the last few padded target positions. Currently harmless because loss uses `ignore_index`.
-- **`pos_embedding` is a learned table** in `encoder.py` / `decoder.py` while self-attention also uses RoPE — this is redundant. RoPE alone is sufficient; the learned table is kept for exact parity with the Vaswani paper and to make ablation easy.
-- **No KV cache** in `generate()` — fine for `mx_sq_ln=128`, do not ship to a chat product without one.
-- **`train.py` assumes `datasets` + `tokenizers`** are installed. `train_arith.py` is fully self-contained (stdlib only).
-- **No tests** beyond the `--check` suite. A `pytest` wrapper that runs the four checks in CI would be the first thing to add.
-
----
 
 ## License
 

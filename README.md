@@ -211,7 +211,7 @@ mask[b, h, i, j] = (src_ids[b, j] != pad_tok_id)
 ```
 Query comes from the target (any position), keys/values from the encoder (padded source tokens masked).
 
-`Transformer.combined_mask()` (in `transformer.py`) is provided as a ready-made "causal + padding" mask for the decoder self-attention. It is **not currently enabled** in the forward pass — flip the commented-out line in `Transformer.forward` to turn it on if you want the decoder to also mask pad tokens in its own keys. For teacher forcing on short arithmetic tasks it makes no measurable difference; for long variable-length sequences it can.
+`Transformer.combined_mask()` (in `transformer.py`) is provided as a ready-made "causal + padding" mask for the decoder self-attention.
 
 ---
 
